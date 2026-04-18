@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Agil Hazi – Engineer</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --primary:#0a1628;
+    --accent:#3b82f6;
+    --accent2:#1d4ed8;
+    --accent-bright:#60a5fa;
+    --bg:#070f1e;
+    --surface:#0d1a2e;
+    --surface2:#112240;
+    --text:#e2eaf7;
+    --muted:#7a92b8;
+    --border:#1e3a5f;
+    --font:'Segoe UI',system-ui,sans-serif;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;background:rgba(10,10,26,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:100;padding:0 2rem;}
+  .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .nav-logo{font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:0.5px;}
+  .nav-links{display:flex;gap:1.8rem;list-style:none;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--text);}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text);transition:all 0.3s;}
+  .mobile-menu{display:none;position:fixed;top:60px;left:0;width:100%;background:rgba(10,10,26,0.98);border-bottom:1px solid var(--border);padding:1rem 2rem;z-index:99;}
+  .mobile-menu.open{display:block;}
+  .mobile-menu a{display:block;padding:0.7rem 0;color:var(--muted);text-decoration:none;font-size:1rem;border-bottom:1px solid var(--border);}
+  .mobile-menu a:last-child{border-bottom:none;}
+
+  /* SECTIONS */
+  section{padding:5rem 2rem;}
+  .container{max-width:1100px;margin:auto;}
+  .section-title{font-size:1.8rem;font-weight:700;margin-bottom:0.5rem;}
+  .section-line{width:50px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:2.5rem;}
+
+  /* HERO */
+  #home{min-height:100vh;display:flex;align-items:center;padding-top:5rem;background:radial-gradient(ellipse at 20% 50%,rgba(59,130,246,0.10) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(29,78,216,0.12) 0%,transparent 60%);}
+  .hero-label{font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+  .hero-name{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:0.8rem;}
+  .hero-name span{color:var(--accent);}
+  .hero-sub{font-size:1.2rem;color:var(--muted);max-width:600px;margin-bottom:2rem;line-height:1.7;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn{padding:0.75rem 1.8rem;border-radius:6px;font-size:0.95rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;}
+  .btn-primary{background:var(--accent);color:#fff;border:2px solid var(--accent);}
+  .btn-primary:hover{background:transparent;color:var(--accent);}
+  .btn-outline{background:transparent;color:var(--text);border:2px solid var(--border);}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap;}
+  .hero-stat-num{font-size:2rem;font-weight:800;color:var(--accent);}
+  .hero-stat-label{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+  /* ABOUT */
+  #about{background:var(--surface);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+  .about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem;}
+  .about-info{display:grid;gap:1rem;}
+  .info-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.5rem;}
+  .info-card-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:0.3rem;}
+  .info-card-value{font-size:0.95rem;color:var(--text);}
+
+  /* EXPERIENCE */
+  .exp-list{display:flex;flex-direction:column;gap:1.5rem;}
+  .exp-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.8rem;border-left:4px solid var(--accent);}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.5rem;}
+  .exp-title{font-size:1.1rem;font-weight:700;}
+  .exp-company{font-size:0.95rem;color:var(--accent);margin-bottom:0.4rem;}
+  .exp-date{font-size:0.82rem;color:var(--muted);white-space:nowrap;background:var(--surface2);padding:4px 10px;border-radius:20px;border:1px solid var(--border);}
+  .exp-location{font-size:0.82rem;color:var(--muted);margin-bottom:1rem;}
+  .exp-list-items{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+  .exp-list-items li{font-size:0.9rem;color:var(--muted);padding-left:1rem;position:relative;line-height:1.6;}
+  .exp-list-items li::before{content:'▸';position:absolute;left:0;color:var(--accent);}
+
+  /* PROJECTS */
+  #projects{background:var(--surface);}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;}
+  .proj-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.8rem;transition:border-color 0.2s,transform 0.2s;}
+  .proj-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .proj-icon{font-size:1.8rem;margin-bottom:1rem;}
+  .proj-title{font-size:1.05rem;font-weight:700;margin-bottom:0.3rem;}
+  .proj-sub{font-size:0.82rem;color:var(--accent);margin-bottom:0.8rem;font-style:italic;}
+  .proj-desc{font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .tag{font-size:0.75rem;padding:3px 10px;border-radius:20px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+  .tag.accent{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.35);color:var(--accent-bright);}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+  .skill-category{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;}
+  .skill-cat-title{font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:1rem;font-weight:600;}
+  .skill-pills{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .skill-pill{font-size:0.82rem;padding:5px 12px;border-radius:20px;background:var(--surface2);border:1px solid var(--border);color:var(--text);}
+
+  /* CERTIFICATIONS */
+  #certifications{background:var(--surface);}
+  .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;}
+  .cert-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:border-color 0.2s;}
+  .cert-card:hover{border-color:var(--accent);}
+  .cert-icon{width:40px;height:40px;background:rgba(59,130,246,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+  .cert-body{}
+  .cert-title{font-size:0.9rem;font-weight:600;margin-bottom:0.2rem;}
+  .cert-issuer{font-size:0.78rem;color:var(--muted);}
+  .cert-date{font-size:0.75rem;color:var(--accent);}
+
+  /* EDUCATION */
+  .edu-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:2rem;max-width:640px;}
+  .edu-degree{font-size:1.15rem;font-weight:700;margin-bottom:0.3rem;}
+  .edu-school{font-size:1rem;color:var(--accent);margin-bottom:0.5rem;}
+  .edu-meta{display:flex;gap:1.5rem;flex-wrap:wrap;}
+  .edu-meta span{font-size:0.85rem;color:var(--muted);}
+  .edu-gpa{background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.35);color:var(--accent-bright);padding:2px 10px;border-radius:20px;font-size:0.82rem;font-weight:600;}
+
+  /* LANGUAGES */
+  .lang-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;max-width:700px;}
+  .lang-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;}
+  .lang-name{font-size:0.95rem;font-weight:600;margin-bottom:0.2rem;}
+  .lang-level{font-size:0.8rem;color:var(--muted);}
+  .lang-bar{height:3px;background:var(--border);border-radius:2px;margin-top:0.7rem;}
+  .lang-bar-fill{height:100%;border-radius:2px;background:var(--accent);}
+
+  /* CONTACT */
+  #contact{background:var(--surface);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+  .contact-cards{display:flex;flex-direction:column;gap:1rem;}
+  .contact-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;}
+  .contact-icon{width:40px;height:40px;background:rgba(59,130,246,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .contact-icon svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .contact-label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+  .contact-value{font-size:0.95rem;color:var(--text);}
+  .why-list{list-style:none;display:flex;flex-direction:column;gap:0.8rem;}
+  .why-list li{display:flex;align-items:flex-start;gap:0.8rem;font-size:0.9rem;color:var(--muted);line-height:1.6;}
+  .why-check{color:var(--accent);font-weight:700;margin-top:1px;}
+  .why-title{font-size:1.1rem;font-weight:700;margin-bottom:1rem;}
+
+  /* FOOTER */
+  footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .about-grid,.contact-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:1.5rem;}
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
+    .exp-header{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">Agil Hazi</span>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="this.closest('.mobile-menu').classList.remove('open')">Home</a>
+  <a href="#about" onclick="this.closest('.mobile-menu').classList.remove('open')">About</a>
+  <a href="#experience" onclick="this.closest('.mobile-menu').classList.remove('open')">Experience</a>
+  <a href="#projects" onclick="this.closest('.mobile-menu').classList.remove('open')">Projects</a>
+  <a href="#skills" onclick="this.closest('.mobile-menu').classList.remove('open')">Skills</a>
+  <a href="#certifications" onclick="this.closest('.mobile-menu').classList.remove('open')">Certifications</a>
+  <a href="#contact" onclick="this.closest('.mobile-menu').classList.remove('open')">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="container">
+    <p class="hero-label">Engineer &amp; Mechatronics Student</p>
+    <h1 class="hero-name">Hi, I'm <span>Agil Hazi</span></h1>
+    <p class="hero-sub">Mechatronics Engineering student with hands-on experience in industrial automation, PLC systems, QA testing, and AI-powered workflow automation. Based in Warsaw, Poland.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      <a href="#projects" class="btn btn-outline">View Projects</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">2+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">14</div>
+        <div class="hero-stat-label">RealPars Certifications</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4.0</div>
+        <div class="hero-stat-label">GPA / 5.0</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a motivated Mechatronics Engineering student at Warsaw University of Technology with a solid foundation in industrial automation and control systems.</p>
+        <p>Experienced in Siemens and Allen-Bradley PLC environments, I combine theoretical knowledge with practical implementation — designing, programming, and troubleshooting automated systems with a focus on efficiency, reliability, and safety.</p>
+        <p>Beyond hardware, I'm passionate about AI-powered automation workflows, building intelligent tools with n8n, OpenAI, and modern web technologies to solve real-world problems.</p>
+        <p>When I'm not studying or engineering, you'll find me exploring technology trends, practicing martial arts, playing tennis, or reading.</p>
+      </div>
+      <div class="about-info">
+        <div class="info-card">
+          <div class="info-card-label">Location</div>
+          <div class="info-card-value">Warsaw, Poland</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Phone</div>
+          <div class="info-card-value">+48 577 249 658</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Education</div>
+          <div class="info-card-value">B.Sc. Mechatronics Engineering, Warsaw University of Technology</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Interests</div>
+          <div class="info-card-value">AI, Automation, Martial Arts, Tennis, Literature, Gaming</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-line"></div>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Junior / Mid QA Tester</div>
+            <div class="exp-company">Lionbridge Games</div>
+            <div class="exp-location">📍 Warsaw, Poland</div>
+          </div>
+          <div class="exp-date">12/2024 – 01/2026</div>
+        </div>
+        <ul class="exp-list-items">
+          <li>Performed manual functional, regression, and exploratory testing on PC and console titles, validating gameplay mechanics, live features, and platform-specific behavior.</li>
+          <li>Conducted manual pre-triage of Jira tickets, identifying duplicates and low-quality reports by verifying reproduction steps, logs, and build versions prior to escalation.</li>
+          <li>Created and maintained QA dashboards and test metrics (pass/fail rates, defect trends, build stability) in Jira to track testing progress and overall product quality.</li>
+          <li>Collaborated closely with QA leads and developers in fast-paced environments, maintaining quality under tight deadlines and frequent build updates.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Assistant to Head Engineer</div>
+            <div class="exp-company">Miles &amp; Co</div>
+            <div class="exp-location">📍 Baku, Azerbaijan</div>
+          </div>
+          <div class="exp-date">07/2024 – 10/2024</div>
+        </div>
+        <ul class="exp-list-items">
+          <li>Assisted in the design, development, and documentation of fire pump control systems and other automation projects within the construction sector.</li>
+          <li>Conducted research, testing, and troubleshooting in collaboration with suppliers of Siemens and Allen-Bradley PLC components to ensure correct system integration.</li>
+          <li>Coordinated effectively with internal teams, suppliers, and contractors throughout project execution.</li>
+          <li>Maintained project schedules, technical documentation, and progress reports, supporting smooth project delivery.</li>
+          <li>Ensured systems met applicable safety regulations and industry standards during design and implementation.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+    <div class="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-icon">🤖</div>
+        <div class="proj-title">Agent Appointment Booking</div>
+        <div class="proj-sub">AI-Powered Beauty Salon Booking System</div>
+        <p class="proj-desc">An intelligent chatbot handling appointment bookings for beauty salons 24/7 — no staff needed. Customers chat naturally, pick their service, select from a live availability calendar, and receive instant confirmation emails with one-click Confirm/Reject buttons. Auto-logged to Excel with smart reminders 24 hours and 2 hours before each appointment.</p>
+        <div class="proj-tags">
+          <span class="tag accent">Live – Apr 2026</span>
+          <span class="tag">AI Chatbot</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Email Integration</span>
+          <span class="tag">Excel Logging</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon">📧</div>
+        <div class="proj-title">Automated Vendor Response &amp; Selection</div>
+        <div class="proj-sub">Project Lead — AI Email Workflow</div>
+        <p class="proj-desc">Designed and implemented an AI-powered automated email workflow for vendor selection and customer response using n8n, OpenAI, and Google Sheets. Reduced manual workload and improved response efficiency significantly in a logistics operation.</p>
+        <div class="proj-tags">
+          <span class="tag">n8n</span>
+          <span class="tag">OpenAI</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Logistics</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon">⚙️</div>
+        <div class="proj-title">Linear Stage Unit</div>
+        <div class="proj-sub">Mechanical Engineering Design</div>
+        <p class="proj-desc">Simulated motion, optimized components, and ensured precise movement for a linear stage unit. Created full technical drawings, Bill of Materials (BOM), and assembly documentation to production-ready standards.</p>
+        <div class="proj-tags">
+          <span class="tag">Fusion 360</span>
+          <span class="tag">AutoCAD</span>
+          <span class="tag">BOM</span>
+          <span class="tag">Motion Simulation</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon">🔌</div>
+        <div class="proj-title">PCB Design &amp; Assembly</div>
+        <div class="proj-sub">Electronics Engineering</div>
+        <p class="proj-desc">Designed a PCB for efficient circuit performance, 3D printed the board for physical assembly, and soldered components to ensure full functionality. Created schematics, layouts, and complete technical documentation for the process.</p>
+        <div class="proj-tags">
+          <span class="tag">PCB Design</span>
+          <span class="tag">3D Printing</span>
+          <span class="tag">Soldering</span>
+          <span class="tag">Schematics</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon">🏭</div>
+        <div class="proj-title">PLC Siemens Projects</div>
+        <div class="proj-sub">Industrial Automation</div>
+        <p class="proj-desc">A collection of PLC automation projects built using Siemens TIA Portal and Allen-Bradley Micro800 environments. Covers ladder logic, HMI integration with WinCC, and real-world control system applications developed during coursework and professional experience.</p>
+        <div class="proj-tags">
+          <span class="tag">Siemens TIA Portal</span>
+          <span class="tag">Allen-Bradley</span>
+          <span class="tag">WinCC</span>
+          <span class="tag">Ladder Logic</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-title">QA &amp; Testing</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Jira</span>
+          <span class="skill-pill">TestRail</span>
+          <span class="skill-pill">Confluence</span>
+          <span class="skill-pill">SDLC</span>
+          <span class="skill-pill">STLC</span>
+          <span class="skill-pill">Manual Testing</span>
+          <span class="skill-pill">Regression Testing</span>
+          <span class="skill-pill">Exploratory Testing</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Automation &amp; PLC</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Siemens TIA Portal</span>
+          <span class="skill-pill">Allen-Bradley Micro800</span>
+          <span class="skill-pill">WinCC</span>
+          <span class="skill-pill">Automation Theory</span>
+          <span class="skill-pill">n8n AI Workflow</span>
+          <span class="skill-pill">Ladder Logic</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Programming &amp; Data</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">SQL / MySQL</span>
+          <span class="skill-pill">C Programming</span>
+          <span class="skill-pill">OpenAI API</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Design &amp; CAD</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Fusion 360</span>
+          <span class="skill-pill">AutoCAD</span>
+          <span class="skill-pill">Autodesk Inventor</span>
+          <span class="skill-pill">PCB Design</span>
+          <span class="skill-pill">3D Printing</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Console Certification</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Sony TRC</span>
+          <span class="skill-pill">Nintendo Lotcheck</span>
+          <span class="skill-pill">Microsoft XR</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Tools &amp; Productivity</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Microsoft 365</span>
+          <span class="skill-pill">Google Sheets</span>
+          <span class="skill-pill">n8n</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+    <div class="certs-grid">
+      <a class="cert-card" href="https://learn.realpars.com/certificates/alpjmnup48" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Programming from Scratch 1</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/mrzrdu7kht" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Programming from Scratch 2</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/uwdhsutpmv" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Programming from Scratch 3</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/zmyynqqxdl" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Programming from Scratch 4</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/j0zlg8mdux" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Programming from Scratch 5</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/vqr77xspjm" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Programming MADE EASY – Level 1</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Programming MADE EASY – Level 2</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Programming MADE EASY – Level 3</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">P&amp;ID Diagram Mastery: Interpretation &amp; Symbol Guide</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">Sensor Types and Working Principles Explained</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Troubleshooting Deep Dive: Wiring, Instrumentation &amp; Controls</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PLC Troubleshooting Essentials: Navigate Complex Systems with Ease</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">WinCC MADE EASY: Program Siemens HMIs by Building Real World Applications</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+      <a class="cert-card" href="https://learn.realpars.com/certificates/" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <div class="cert-title">PID Controller Tuning Using TIA Portal</div>
+          <div class="cert-issuer">RealPars</div>
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor's in Mechatronics Engineering</div>
+      <div class="edu-school">Warsaw University of Technology</div>
+      <div class="edu-meta">
+        <span>📅 Oct 2023 – Present</span>
+        <span>📍 Warsaw, Poland</span>
+        <span class="edu-gpa">GPA 4.0 / 5.0</span>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:3rem;">Languages</h2>
+    <div class="section-line"></div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Professional</div>
+        <div class="lang-bar"><div class="lang-bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Azerbaijani</div>
+        <div class="lang-level">Native</div>
+        <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Turkish</div>
+        <div class="lang-level">Native</div>
+        <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Russian</div>
+        <div class="lang-level">Beginner</div>
+        <div class="lang-bar"><div class="lang-bar-fill" style="width:20%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-line"></div>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.22 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012.11 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+48 577 249 658</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Warsaw, Poland</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Availability</div>
+            <div class="contact-value">Open to opportunities</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="why-title">Why Work With Me?</div>
+        <ul class="why-list">
+          <li><span class="why-check">✓</span><span>Strong academic foundation — Mechatronics Engineering at Warsaw University of Technology (4.0 GPA)</span></li>
+          <li><span class="why-check">✓</span><span>Hands-on PLC experience with Siemens and Allen-Bradley in real construction/automation projects</span></li>
+          <li><span class="why-check">✓</span><span>Proven QA skills across PC, console, and handheld platforms with platform certification knowledge</span></li>
+          <li><span class="why-check">✓</span><span>AI-savvy: builds real automation workflows with n8n, OpenAI, and modern APIs</span></li>
+          <li><span class="why-check">✓</span><span>Multilingual communicator — English, Azerbaijani, Turkish, and Russian</span></li>
+          <li><span class="why-check">✓</span><span>Fast learner with a passion for technology, automation, and continuous improvement</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Agil Hazi. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
